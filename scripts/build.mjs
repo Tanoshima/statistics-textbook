@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
+import {figures,writeFigures} from './figure-core.mjs';
+import './figures-inference.mjs';
+import './figures-advanced.mjs';
 
 const md = new MarkdownIt({ html: false, linkify: true, typographer: true });
 // Protect TeX from Markdown's emphasis, typography and escaping rules.
@@ -54,6 +57,7 @@ const dest = 'dist';
 fs.rmSync(dest, { recursive: true, force: true });
 fs.mkdirSync(path.join(dest, 'chapters'), { recursive: true });
 fs.mkdirSync(path.join(dest, 'assets'), { recursive: true });
+writeFigures(path.join(dest, 'assets'));
 fs.copyFileSync('src/assets/style.css', path.join(dest, 'assets/style.css'));
 for (const name of fs.readdirSync('src/assets').filter(name => name.endsWith('.svg'))) {
   fs.copyFileSync(path.join('src', 'assets', name), path.join(dest, 'assets', name));
@@ -110,7 +114,11 @@ for (let i = 0; i < published.length; i++) {
   const nav = '<nav class="chapter-nav">' + (prev ? '<a href="' + prev.slug + '.html">← 第' + prev.number + '章</a>' : '<a href="../index.html">← 目次</a>')
     + (next ? '<a href="' + next.slug + '.html">第' + next.number + '章 →</a>' : '<span class="muted">次章：準備中</span>') + '</nav>';
   const source = fs.readFileSync(path.join('src', 'chapters', ch.slug + '.md'), 'utf8');
-  fs.writeFileSync(path.join(dest, 'chapters', ch.slug + '.html'), page('第' + ch.number + '章 ' + ch.title, md.render(source) + nav, ch.slug));
+  const illustrations = figures.filter(f=>f.ch===Number(ch.number));
+  const anchor = '## '+ch.number+'.4 ';
+  if(illustrations.length&&!source.includes(anchor)) throw Error('Missing figure placement: '+ch.slug);
+  const illustrated = source.replace(anchor,()=>illustrations.map(f=>'!['+f.title+'](../assets/'+f.id+'.svg)\n\n*図'+ch.number+'：'+f.caption+'*\n\n').join('')+anchor);
+  fs.writeFileSync(path.join(dest, 'chapters', ch.slug + '.html'), page('第' + ch.number + '章 ' + ch.title, md.render(illustrated) + nav, ch.slug));
 }
 fs.writeFileSync(path.join(dest, '.nojekyll'), '');
 console.log('Built ' + published.length + ' chapters / ' + chapters.length + ' chapter outline.');
