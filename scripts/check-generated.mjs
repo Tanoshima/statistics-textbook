@@ -84,6 +84,7 @@ const diagrams = [
   ['27', 'difference-in-differences.svg'],
   ['28', 'pca-projection.svg'],
   ['39', 'bayesian-update.svg'],
+  ['35', 'state-space-structure.svg'],
   ['36', 'kalman-update.svg'],
   ['45', 'kde-bandwidth.svg'],
   ['47', 'quantile-loss.svg'],
@@ -139,6 +140,10 @@ approx(factorial(13)/(factorial(8)*factorial(4)),6435);
 approx((2+7)/(2+2+10),9/14);
 
 // Advanced diagram numerical checks.
+approx(20.5-20,.5);
+approx(20-20.5,-.5);
+approx(24-20.5,3.5);
+approx(19-20,-1);
 approx(9/(9+3),.75);
 approx(20+.75*(24-20),23);
 approx((1-.75)*9,2.25);
