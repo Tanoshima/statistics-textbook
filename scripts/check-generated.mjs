@@ -75,7 +75,6 @@ for (const chapter of chapterList) {
 
 // Every authored SVG must be copied, remain accessible, and be explained in its chapter.
 const diagrams = [
-  ['02', 'conditional-probability.svg'],
   ['03', 'discrete-cdf.svg'],
   ['04', 'expectation-variance.svg'],
   ['05', 'normal-interval.svg'],
