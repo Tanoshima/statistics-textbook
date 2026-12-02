@@ -80,7 +80,6 @@ const diagrams = [
   ['04', 'expectation-variance.svg'],
   ['05', 'normal-interval.svg'],
   ['06', 'correlation-trends.svg'],
-  ['08', 'standard-error.svg'],
   ['16', 'regression-residuals.svg'],
   ['27', 'difference-in-differences.svg'],
   ['28', 'pca-projection.svg'],
