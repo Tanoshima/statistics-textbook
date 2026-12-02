@@ -84,6 +84,12 @@ const diagrams = [
   ['27', 'difference-in-differences.svg'],
   ['28', 'pca-projection.svg'],
   ['39', 'bayesian-update.svg'],
+  ['36', 'kalman-update.svg'],
+  ['45', 'kde-bandwidth.svg'],
+  ['47', 'quantile-loss.svg'],
+  ['54', 'kaplan-meier.svg'],
+  ['55', 'mixture-density.svg'],
+  ['58', 'ridge-objective.svg'],
 ];
 for (const [chapter, name] of diagrams) {
   const svg = fs.readFileSync('dist/assets/' + name, 'utf8');
@@ -131,6 +137,20 @@ approx(projectedVariance(-1),.25);
 const factorial = n => n<=1?1:n*factorial(n-1);
 approx(factorial(13)/(factorial(8)*factorial(4)),6435);
 approx((2+7)/(2+2+10),9/14);
+
+// Advanced diagram numerical checks.
+approx(9/(9+3),.75);
+approx(20+.75*(24-20),23);
+approx((1-.75)*9,2.25);
+const checkLoss=(u,t)=>u*(t-(u<0?1:0));
+approx(checkLoss(2,.9)/checkLoss(-2,.9),9);
+approx(checkLoss(-2,.5),1);
+approx((1-1/5)*(1-1/4),.6);
+[0,1,2].forEach((l,i)=>approx(3/(1+l),[3,1.5,1][i]));
+const gaussian=(x,m,v)=>Math.exp(-((x-m)**2)/(2*v))/Math.sqrt(2*Math.PI*v);
+const integrate=f=>{let sum=0;for(let i=0;i<40000;i++)sum+=.005*f(-100+(i+.5)*.005);return sum;};
+for(const h of [.4,1.5,4.5])approx(integrate(x=>[1,1,2,8,9,9].reduce((sum,m)=>sum+gaussian(x,m,h*h),0)/6),1);
+approx(integrate(x=>.6*gaussian(x,-1,1)+.4*gaussian(x,3,1)),1);
 
 console.log('Verified rendered disclosures, MathJax configuration and navigation for '
   + checked + ' chapters, plus 8 arithmetic checks.');
