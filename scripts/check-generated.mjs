@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {figures} from './figure-core.mjs';
+import './figures-inference.mjs';
+import './figures-advanced.mjs';
 
 const intro = fs.readFileSync('dist/index.html', 'utf8');
 const readme = fs.readFileSync('README.md', 'utf8');
@@ -91,6 +94,15 @@ const diagrams = [
   ['55', 'mixture-density.svg'],
   ['58', 'ridge-objective.svg'],
 ];
+assert.equal(figures.length,35);
+assert.equal(new Set(figures.map(f=>f.id)).size,35);
+for(const f of figures){
+ const ch=String(f.ch).padStart(2,'0');
+ diagrams.push([ch,f.id+'.svg']);
+ const html=fs.readFileSync('dist/chapters/'+ch+'.html','utf8');
+ assert.ok(html.includes('../assets/'+f.id+'.svg'), f.id+' missing');
+ assert.ok(html.indexOf('../assets/'+f.id+'.svg')>html.indexOf('class="tex-block"'),f.id+' appears before equation');
+}
 for (const [chapter, name] of diagrams) {
   const svg = fs.readFileSync('dist/assets/' + name, 'utf8');
   assert.match(svg, /<svg\b/, name + ': missing SVG root');
@@ -157,4 +169,4 @@ for(const h of [.4,1.5,4.5])approx(integrate(x=>[1,1,2,8,9,9].reduce((sum,m)=>su
 approx(integrate(x=>.6*gaussian(x,-1,1)+.4*gaussian(x,3,1)),1);
 
 console.log('Verified rendered disclosures, MathJax configuration and navigation for '
-  + checked + ' chapters, plus 8 arithmetic checks.');
+  + checked + ' chapters, plus arithmetic checks and '+ figures.length +' computed illustrations.');
