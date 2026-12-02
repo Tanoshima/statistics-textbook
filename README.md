@@ -81,3 +81,8 @@ Repository Settings → Pages → Build and deployment → Source を **GitHub A
 ## 利用上の注意
 
 この教材は個人的な学習記録を公開したものであり、特定の大学・学会・企業の公式な教材や見解を示すものではありません。参考資料の確認が必要な場面では、専門書や原著論文などを優先してください。
+
+
+## 計算による図の生成
+
+追加の35図は `scripts/figures-inference.mjs` と `scripts/figures-advanced.mjs` で定義し、`scripts/figure-core.mjs` の共通描画処理でビルド時に `dist/assets/` へSVGとして生成する。外部ライブラリの追加は不要。乱数を使う例は固定シードを用いる。本文の第4節の直前に、対応する図と説明を自動挿入する。図のデータ・モデル・推定結果か生成例かの区別は各図の説明に記載する。`npm run build` と `npm run check:generated` で生成と検査を行う。
