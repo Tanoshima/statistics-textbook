@@ -20,7 +20,7 @@ const figures=[];
 function add(ch,id,title,caption,panels){figures.push({ch,id,title,caption,panels});}
 function panel(xlabel,ylabel,series,extra={}){return {xlabel,ylabel,series,...extra};}
 function plot(p,index){
- const W=760,H=360, x0=90,x1=710,y0=80,y1=285;
+ const W=760,H=360, x0=90,x1=p.square?295:710,y0=80,y1=285;
  const pts=p.series.flatMap(s=>s.points);
  assert.ok(pts.length&&pts.every(a=>a.every(Number.isFinite)), 'nonfinite coordinates');
  let xmin=p.xlim?.[0]??Math.min(...pts.map(q=>q[0])),xmax=p.xlim?.[1]??Math.max(...pts.map(q=>q[0]));
@@ -30,7 +30,7 @@ function plot(p,index){
  const t=(x,y,s,attr='')=>'<text x="'+fmt(x)+'" y="'+fmt(y)+'" '+attr+'>'+esc(s)+'</text>';
  const l=(a,b,c,d,attr='')=>'<line x1="'+fmt(a)+'" y1="'+fmt(b)+'" x2="'+fmt(c)+'" y2="'+fmt(d)+'" '+attr+'/>';
  let out='<g transform="translate(0 '+(index*H)+')" font-size="15"><defs><clipPath id="clip'+index+'"><rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'"/></clipPath></defs>';
- if(p.title)out+=t(26,22,p.title,'font-size="17" font-weight="600"');
+ if(p.title)out+=t(26,20,p.title,'font-size="17" font-weight="600"');
  const xt=p.xt??seq(xmin,xmax,5),yt=p.yt??seq(ymin,ymax,5);
  for(const x of xt)out+=l(X(x),y0,X(x),y1,'stroke="#e2e8f0"')+t(X(x),y1+21,fmt(x),'text-anchor="middle" font-size="13"');
  for(const y of yt)out+=l(x0,Y(y),x1,Y(y),'stroke="#e2e8f0"')+t(x0-9,Y(y)+4,fmt(y),'text-anchor="end" font-size="13"');
