@@ -72,6 +72,34 @@ for (const chapter of chapterList) {
   checked++;
 }
 
+
+// Every authored SVG must be copied, remain accessible, and be explained in its chapter.
+const diagrams = [
+  ['02', 'conditional-probability.svg'],
+  ['03', 'discrete-cdf.svg'],
+  ['04', 'expectation-variance.svg'],
+  ['05', 'normal-interval.svg'],
+  ['06', 'correlation-trends.svg'],
+  ['08', 'standard-error.svg'],
+  ['16', 'regression-residuals.svg'],
+  ['27', 'difference-in-differences.svg'],
+  ['28', 'pca-projection.svg'],
+  ['39', 'bayesian-update.svg'],
+];
+for (const [chapter, name] of diagrams) {
+  const svg = fs.readFileSync('dist/assets/' + name, 'utf8');
+  assert.match(svg, /<svg\b/, name + ': missing SVG root');
+  assert.match(svg, /<title\b/, name + ': missing accessible title');
+  assert.match(svg, /<desc\b/, name + ': missing accessible description');
+  assert.match(svg, /<\/svg>\s*$/, name + ': incomplete SVG');
+  const html = fs.readFileSync('dist/chapters/' + chapter + '.html', 'utf8');
+  assert.ok(html.includes('../assets/' + name), chapter + ': diagram not linked');
+  assert.match(html, new RegExp('図' + Number(chapter) + '\\.'), chapter + ': figure caption missing');
+}
+const logarithm = fs.readFileSync('dist/math-foundations.html', 'utf8');
+assert.ok(logarithm.includes('assets/log-product-sum.svg'), 'logarithm diagram not linked');
+assert.match(logarithm, /対数は正の値の積を和へ変換する/, 'logarithm diagram caption missing');
+
 // Independent arithmetic checks for selected textbook examples.
 // Assertions are intentionally simple and dependency-free.
 const approx = (a, b, eps = 1e-8) => assert.ok(Math.abs(a - b) < eps, a + ' != ' + b);
