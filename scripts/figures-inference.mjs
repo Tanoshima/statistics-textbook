@@ -26,7 +26,7 @@ const x=seq(-4,4), t=seq(0,12,13);
 }
 {
  const contour=(r,q)=>seq(0,2*Math.PI).map(a=>{let u=Math.sqrt(q/(1+r))*Math.cos(a),v=Math.sqrt(q/(1-r))*Math.sin(a);return [1+(u+v)/Math.SQRT2,1+(u-v)/Math.SQRT2];});
- add(17,'collinearity-contours','多重共線性と残差平方和','標準化した2説明変数の相関を0と0.95に設定。最小点(1,1)からの平方和増分の等高線を比較。同一の座標尺度で、相関が強い場合は谷が細長くなる。',[0,.95].map(r=>panel('係数 β₁','係数 β₂',[1,2,4].map(q=>data('平方和増分 '+q,contour(r,q))),{title:'説明変数の相関 '+r,xlim:[-6,8],ylim:[-6,8]})));
+ add(17,'collinearity-contours','多重共線性と残差平方和','標準化した2説明変数の相関を0と0.95に設定。最小点(1,1)からの平方和増分の等高線を比較。同一の座標尺度で、相関が強い場合は谷が細長くなる。',[0,.95].map(r=>panel('係数 β₁','係数 β₂',[1,2,4].map(q=>data('平方和増分 '+q,contour(r,q))),{title:'説明変数の相関 '+r,xlim:[-6,8],ylim:[-6,8],square:true})));
 }
 {
  const a=[-2,-1,0,1,2],b=[-2,-1,1,1,3],m=mean(b),slope=sum(a.map((v,i)=>v*b[i]))/10,s2=sum(a.map((v,i)=>(b[i]-m-slope*v)**2))/3;
