@@ -7,7 +7,7 @@ const t=seq(0,20,21),z=seq(-4,4);
 {
  const r=rng(36),ts=seq(0,24,25),truth=[],obs=[],est=[],upper=[],lower=[];let x=0,m=0,P=1;
  for(const i of ts){x+=.5*gaussian(r);let y=x+2*gaussian(r);P+=.25;let K=P/(P+4);m+=K*(y-m);P*=1-K;truth.push([i,x]);obs.push([i,y]);est.push([i,m]);upper.push([i,m+1.96*Math.sqrt(P)]);lower.push([i,m-1.96*Math.sqrt(P)]);}
- add(36,'kalman-sequential','カルマンフィルタの逐次更新','乱数固定の局所水準モデル。状態ノイズ分散0.25、観測ノイズ分散4、初期推定平均0・分散1。真の状態はシミュレーションでのみ既知。上下限は各時点の条件付き95%区間。',[panel('時点','状態・観測値',[data('真の状態',truth),data('観測値',obs,'points'),data('フィルタ推定',est)]),panel('時点','推定と区間',[data('推定',est),data('上限',upper),data('下限',lower)])]);
+ add(36,'kalman-sequential','カルマンフィルタの逐次更新','乱数固定の局所水準モデル。状態ノイズ分散0.25、観測ノイズ分散4、初期推定平均0・分散1。初期の真の状態は説明用に0に固定。真の状態はシミュレーションでのみ既知。上下限は各時点の条件付き95%区間。',[panel('時点','状態・観測値',[data('真の状態',truth),data('観測値',obs,'points'),data('フィルタ推定',est)]),panel('時点','推定と区間',[data('推定',est),data('上限',upper),data('下限',lower)])]);
 }
 {
  const r=rng(37),ts=seq(0,30,31);let b=1;const coef=ts.map((i)=>{b+=.15*gaussian(r);return b;});const input=ts.map(i=>1+.5*Math.sin(i)),obs=ts.map((i)=>coef[i]*input[i]+.25*gaussian(r));
@@ -52,8 +52,8 @@ const t=seq(0,20,21),z=seq(-4,4);
 }
 {
  const a=[-2,-1,0,1,2],b=[-2,-1,1,1,3],m=mean(b),slope=sum(a.map((v,i)=>v*b[i]))/10,s2=sum(a.map((v,i)=>(b[i]-m-slope*v)**2))/3;
- const x=seq(-2,2),f=x=>m+slope*x,ci=x=>3.182446*Math.sqrt(s2*(1/5+x*x/10)),pi=x=>3.182446*Math.sqrt(s2*(1+1/5+x*x/10));
- add(50,'confidence-prediction-bands','平均の信頼区間と個別予測区間','第18章の図と同じ説明用5点。正規・等分散誤差の線形回帰で自由度3のt分布を使う。予測区間は観測誤差の分散も加えるため広い。',[panel('説明変数 x','条件付き平均',[series('回帰直線',x,f),series('信頼区間 上限',x,v=>f(v)+ci(v)),series('信頼区間 下限',x,v=>f(v)-ci(v))]),panel('説明変数 x','新規観測値',[series('回帰直線',x,f),series('予測区間 上限',x,v=>f(v)+pi(v)),series('予測区間 下限',x,v=>f(v)-pi(v))],{ylim:[-4,5]})]);
+ const x=seq(-2,2),f=x=>m+slope*x,ci=x=>3.182446*Math.sqrt(s2*(1/5+x*x/10)),pi=x=>3.182446*Math.sqrt(s2*(1+1/5+x*x/10)); const ylim=[Math.min(...x.map(v=>f(v)-pi(v))),Math.max(...x.map(v=>f(v)+pi(v)))];
+ add(50,'confidence-prediction-bands','平均の信頼区間と個別予測区間','第18章の図と同じ説明用5点。正規・等分散誤差の線形回帰で自由度3のt分布を使う。予測区間は観測誤差の分散も加えるため広い。',[panel('説明変数 x','条件付き平均',[series('回帰直線',x,f),series('信頼区間 上限',x,v=>f(v)+ci(v)),series('信頼区間 下限',x,v=>f(v)-ci(v))],{ylim}),panel('説明変数 x','新規観測値',[series('回帰直線',x,f),series('予測区間 上限',x,v=>f(v)+pi(v)),series('予測区間 下限',x,v=>f(v)-pi(v))],{ylim})]);
 }
 {
  const x=seq(0,4);
@@ -81,5 +81,5 @@ const t=seq(0,20,21),z=seq(-4,4);
  const a=seq(0,2*Math.PI),target=[2,.6],circle=r=>a.map(t=>[target[0]+r*Math.cos(t),target[1]+r*Math.sin(t)]),r=1;
  const diamond=[[1,0],[0,1],[-1,0],[0,-1],[1,0]],disk=a.map(t=>[Math.cos(t),Math.sin(t)]),l2=target.map(v=>v/Math.hypot(...target)),l1=[1,0];
  close(Math.hypot(...l2),1);
- add(58,'regularization-geometry','L1とL2正則化の幾何学','説明用の直交設計で残差平方和の増分は(β₁−2)²+(β₂−0.6)²。制約半径1のL1解は(1,0)、L2解は(2,0.6)を長さ1へ縮小した点。軸上に解が現れる仕組みを示す。',[panel('係数 β₁','係数 β₂',[data('残差平方和の等高線',circle(Math.hypot(1,.6))),data('L1制約境界',diamond),data('L1解',[l1],'points')],{xlim:[-2,4],ylim:[-2,4]}),panel('係数 β₁','係数 β₂',[data('残差平方和の等高線',circle(Math.hypot(...target)-r)),data('L2制約境界',disk),data('L2解',[l2],'points')],{xlim:[-2,4],ylim:[-2,4]})]);
+ add(58,'regularization-geometry','L1とL2正則化の幾何学','説明用の直交設計で残差平方和の増分は(β₁−2)²+(β₂−0.6)²。制約半径1のL1解は(1,0)、L2解は(2,0.6)を長さ1へ縮小した点。軸上に解が現れる仕組みを示す。',[panel('係数 β₁','係数 β₂',[data('残差平方和の等高線',circle(Math.hypot(1,.6))),data('L1制約境界',diamond),data('L1解',[l1],'points')],{xlim:[-2,4],ylim:[-2,4],square:true}),panel('係数 β₁','係数 β₂',[data('残差平方和の等高線',circle(Math.hypot(...target)-r)),data('L2制約境界',disk),data('L2解',[l2],'points')],{xlim:[-2,4],ylim:[-2,4],square:true})]);
 }
