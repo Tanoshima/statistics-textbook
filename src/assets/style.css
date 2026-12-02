@@ -24,3 +24,8 @@ header{flex-wrap:wrap}
 .tex-block{max-width:100%;overflow-x:auto;overflow-y:hidden;margin:1.35rem 0}
 .tex-inline{overflow-wrap:normal;white-space:nowrap}
 @media print{.tex-block{overflow:visible}}
+
+/* Equation-supporting local diagrams: responsive and print-friendly. */
+.book img[src$=".svg"]{width:100%;max-width:720px;height:auto;margin:1.35rem auto .4rem;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}
+.book img[src$=".svg"]+em{display:block;color:#526174;font-size:.88rem;line-height:1.65;text-align:center;margin:0 0 1.5rem}
+@media print{.book img[src$=".svg"]{break-inside:avoid;max-height:240px;object-fit:contain}}
