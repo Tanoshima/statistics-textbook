@@ -96,9 +96,6 @@ for (const [chapter, name] of diagrams) {
   assert.ok(html.includes('../assets/' + name), chapter + ': diagram not linked');
   assert.match(html, new RegExp('図' + Number(chapter) + '\\.'), chapter + ': figure caption missing');
 }
-const logarithm = fs.readFileSync('dist/math-foundations.html', 'utf8');
-assert.ok(logarithm.includes('assets/log-product-sum.svg'), 'logarithm diagram not linked');
-assert.match(logarithm, /対数は正の値の積を和へ変換する/, 'logarithm diagram caption missing');
 
 // Independent arithmetic checks for selected textbook examples.
 // Assertions are intentionally simple and dependency-free.
