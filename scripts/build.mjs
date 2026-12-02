@@ -55,7 +55,7 @@ fs.rmSync(dest, { recursive: true, force: true });
 fs.mkdirSync(path.join(dest, 'chapters'), { recursive: true });
 fs.mkdirSync(path.join(dest, 'assets'), { recursive: true });
 fs.copyFileSync('src/assets/style.css', path.join(dest, 'assets/style.css'));
-for (const name of ['sampling-distribution.svg', 'confidence-coverage.svg', 'anova-decomposition.svg']) {
+for (const name of fs.readdirSync('src/assets').filter(name => name.endsWith('.svg'))) {
   fs.copyFileSync(path.join('src', 'assets', name), path.join(dest, 'assets', name));
 }
 
