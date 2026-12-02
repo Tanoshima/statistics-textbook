@@ -109,5 +109,29 @@ approx(Math.exp(.2) - 1, .2214027581601699);
 approx(8 / 14, 4 / 7);
 approx(1 - (1 / 6) / (14 / 3), 27 / 28);
 
+
+// Numerical checks for the illustrative data used in the diagrams.
+approx(2/3, (2/6)/(3/6));
+const masses = [.1,.3,.4,.2];
+let cumulative = 0;
+masses.forEach((p,i) => { cumulative += p; approx(cumulative,[.1,.4,.8,1][i]); });
+approx(.5*(0-500)**2+.5*(1000-500)**2,250000);
+const density = z => Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+let area = 0;
+for(let i=0;i<4000;i++) area += .001*density(-2+(i+.5)*.001);
+approx(area,.954499736,1e-7);
+[9,36,144].forEach((n,i)=>approx(12/Math.sqrt(n),[4,2,1][i]));
+const residuals = [[1,1],[2,2],[3,4]].map(([x,y])=>y-(-2/3+1.5*x));
+residuals.forEach((r,i)=>approx(r,[1/6,-1/3,1/6][i]));
+approx(residuals.reduce((s,r)=>s+r*r,0),1/6);
+approx((130-100)-(95-80),15);
+const points = [-2,-1,0,1,2].flatMap(u=>[-.5,.5].map(v=>[(u+v)/Math.SQRT2,(u-v)/Math.SQRT2]));
+const projectedVariance = sign => points.reduce((s,[x,y])=>s+((x+sign*y)/Math.SQRT2)**2,0)/points.length;
+approx(projectedVariance(1),2);
+approx(projectedVariance(-1),.25);
+const factorial = n => n<=1?1:n*factorial(n-1);
+approx(factorial(13)/(factorial(8)*factorial(4)),6435);
+approx((2+7)/(2+2+10),9/14);
+
 console.log('Verified rendered disclosures, MathJax configuration and navigation for '
   + checked + ' chapters, plus 8 arithmetic checks.');
